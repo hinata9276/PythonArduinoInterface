@@ -7,34 +7,60 @@ from PyQt5.QtWidgets import (
 )
 from PyQt5.QtCore import Qt
 
-logo="\
-   *********** *****      **********  ++++   +++++++++   ++++++++++++++++\n\
-*********** ******  ************** ++++   ++++++++++ +++++++++++++++++\n\
-    ****   *******   *****  ****** ++++   ++++++++++ ++++++   ++++    \n\
-    ****  **** ****   **********   ++++   +++++++++++++++++   ++++    \n\
-    ****  ********** **********    ++++   +++++++++++++++++   ++++    \n\
-    **** *********** *****  ****   ++++++++++++++++++++++++   ++++    \n\
-    **** ***     *******     *****  ++++++++  ++++++++ ++++   ++++    \n\
-                               *****           *                      \n\
-                                 *******    ***                       \n\
-                                    ********                          "
-author="\nReal-time Arduino GUI Interface\n\
+logo = "############ ####       #########  ##*#   ##*###*##   #######*******##\n\
+##################   ############# ####   #####*####  ###############*\n\
+    ####   #######   #####   ##### ####   #####*#*## ######   ####    \n\
+    ####  #########  ###########   ####   #####*#*###**####   ####    \n\
+    #### ########### ##########    ####   #####*######*####   ####    \n\
+    #### ########### #####  #####  #########*##############   ####    \n\
+    ########     #######     #####  ######### #############   ####    \n\
+                               #####           ##                     \n\
+                                 #######   ####                       \n\
+                                     #######          \n"
+
+author="Real-time Hand Gesture Interface\n\
 Designed by: Dr Lee Yang Yang\n\
 Last modified: 16 Dec 2026\n\
-Version: 1.0\n"
+Version: 1.0\n\
+Description : This is a program to control LED blinking / servo via GUI.\n"
 
 print(logo,author)
-# Serial connection
+
+# ==========================================
+# Arduino Serial Configuration
+# ==========================================
 port = input("Enter Arduino serial port (e.g. COM3 or /dev/ttyUSB0): ")
+baud = input("Enter baudrate (e.g., 115200): ")
+isESP = input("Is ESP32 board? (y/n): ")
+if not port or not baud:
+    print("Serial port and baudrate are required. Exiting.")
+    exit(1)
+else:
+    baud = int(baud)
+    
 mode = 0
 while (mode < 1 or mode > 2):
     mode = int(input("Choose mode (1 = blink, 2 = servo): "))
-  
-arduino = serial.Serial(port, 115200, timeout=1)
-time.sleep(2)  # Wait for Arduino reset
+try:
+    arduino = serial.Serial(port, baud, timeout=1)
+    if isESP == 'y' or 'Y':
+        # Prevent ESP32 auto-reset when opening serial port
+        arduino.setDTR(False)
+        arduino.setRTS(False)
 
-print("Connected to Arduino:", port)
+        print("Wait for ESP32 to complete reset...")
+        time.sleep(2)
+        print(f"Connected to ESP32 on {port}")
+    else:
+        time.sleep(2)  # Wait for Arduino reset
+        print("Connected to Arduino:", port)
+except Exception as e:
+    print(f"Failed to open serial port: {e}")
+    exit(1)
 
+# ==========================================
+# GUI definition
+# ==========================================
 class LEDControl(QWidget):
     def __init__(self):
         super().__init__()

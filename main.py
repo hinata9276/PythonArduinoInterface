@@ -5,35 +5,56 @@ import serial
 import time
 from collections import deque
 
-# ==========================================
-# Arduino Serial Configuration
-# ==========================================
-logo="\
-   *********** *****      **********  ++++   +++++++++   ++++++++++++++++\n\
-*********** ******  ************** ++++   ++++++++++ +++++++++++++++++\n\
-    ****   *******   *****  ****** ++++   ++++++++++ ++++++   ++++    \n\
-    ****  **** ****   **********   ++++   +++++++++++++++++   ++++    \n\
-    ****  ********** **********    ++++   +++++++++++++++++   ++++    \n\
-    **** *********** *****  ****   ++++++++++++++++++++++++   ++++    \n\
-    **** ***     *******     *****  ++++++++  ++++++++ ++++   ++++    \n\
-                               *****           *                      \n\
-                                 *******    ***                       \n\
-                                    ********                          "
-author="\nReal-time Hand Gesture Interface\n\
+logo = "############ ####       #########  ##*#   ##*###*##   #######*******##\n\
+##################   ############# ####   #####*####  ###############*\n\
+    ####   #######   #####   ##### ####   #####*#*## ######   ####    \n\
+    ####  #########  ###########   ####   #####*#*###**####   ####    \n\
+    #### ########### ##########    ####   #####*######*####   ####    \n\
+    #### ########### #####  #####  #########*##############   ####    \n\
+    ########     #######     #####  ######### #############   ####    \n\
+                               #####           ##                     \n\
+                                 #######   ####                       \n\
+                                     #######          \n"
+
+author="Real-time Hand Gesture Interface\n\
 Designed by: Dr Lee Yang Yang\n\
 Last modified: 16 Dec 2026\n\
-Version: 1.0\n"
+Version: 1.0\n\
+Description : This is a program to control LED blinking via hand gesture over the camera.\n"
 
 print(logo,author)
+
+# ==========================================
+# Arduino Serial Configuration
 port = input("Enter Arduino serial port (e.g. COM3 or /dev/ttyUSB0): ")
+baud = input("Enter baudrate (e.g., 115200): ")
+isESP = input("Is ESP32 board? (y/n): ")
+if not port or not baud:
+    print("Serial port and baudrate are required. Exiting.")
+    exit(1)
+else:
+    baud = int(baud)
+    
 mode = 0
 while (mode < 1 or mode > 2):
     mode = int(input("Choose mode (1 = blink, 2 = servo): "))
+try:
+    arduino = serial.Serial(port, baud, timeout=1)
+    if isESP == 'y' or 'Y':
+        # Prevent ESP32 auto-reset when opening serial port
+        arduino.setDTR(False)
+        arduino.setRTS(False)
 
-arduino = serial.Serial(port, 115200, timeout=1)
-time.sleep(2)  # Wait for Arduino reset
-
-print("Connected to Arduino:", port)
+        print("Wait for ESP32 to complete reset...")
+        time.sleep(2)
+        print(f"Connected to ESP32 on {port}")
+    else:
+        time.sleep(2)  # Wait for Arduino reset
+        print("Connected to Arduino:", port)
+        
+except Exception as e:
+    print(f"Failed to open serial port: {e}")
+    exit(1)
 
 # ==========================================
 # MediaPipe Initialization
