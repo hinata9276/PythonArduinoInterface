@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ESP32 LED Control</title>
+</head>
+<body>
+
+<h2>ESP32 LED Control (via Flask)</h2>
+
+<button onclick="setLED('on')">Turn ON</button>
+
+<img id="myImage" src="{{ url_for('static', filename='img/img_bulboff.gif') }}" style="width:100px">
+
+<button onclick="setLED('off')">Turn OFF</button>
+
+<script>
+/**
+ * Send LED control command to Flask backend
+ * Uses relative URL since HTML is served by Flask
+ */
+function setLED(state) {
+    //sends an HTTP request to your Flask backend
+    fetch(`/led/${state}`, {
+        method: 'POST'
+    })
+    .then(response => response.json())  //Flask returns JSON
+    .then(data => {                     //print the JSON response in browser console for debugging
+        console.log(data);
+
+        // Update bulb image
+        const img = document.getElementById('myImage'); //local variable to reference the image element in HTML
+
+        if (data.status.includes("ON")) {//use backend response to confirm if LED is ON or OFF, then update image accordingly
+            img.src = "{{ url_for('static', filename='img/img_bulbon.gif') }}";
+        } else {
+            img.src = "{{ url_for('static', filename='img/img_bulboff.gif') }}";
+        }
+    })
+    .catch(error => {//handle any errors that occur during the fetch request    
+        console.error('Error:', error);
+        alert("Failed to send request to server");
+    });
+}
+</script>
+
+</body>
+</html>
