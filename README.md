@@ -4,7 +4,10 @@ The Arduino has implemented a word processor to accept command line from serial 
 By using Python to format the commands, it could control the Arduino function on the fly.
 
 There are several modes to execute the Python interfaces:
-## Python demo:
+## CLI demo:
+- Open Arduino IDE Serial Monitor to interface with the Arduino directly.
+
+## GUI demo:
 - Python GUI: A Python QT could control the connected Arduino via graphical interface (e.g. slider, button, knob).
   - Run main_GUI.py to access the GUI
 
