@@ -43,6 +43,7 @@ while (mode < 1 or mode > 2):
     mode = int(input("Choose mode (1 = blink, 2 = servo): "))
 try:
     arduino = serial.Serial(port, baud, timeout=1)
+    '''
     if isESP == 'y' or 'Y':
         # Prevent ESP32 auto-reset when opening serial port
         arduino.setDTR(False)
@@ -52,8 +53,9 @@ try:
         time.sleep(2)
         print(f"Connected to ESP32 on {port}")
     else:
-        time.sleep(2)  # Wait for Arduino reset
-        print("Connected to Arduino:", port)
+    '''
+    time.sleep(2)  # Wait for Arduino reset
+    print("Connected to Arduino:", port)
 except Exception as e:
     print(f"Failed to open serial port: {e}")
     print("Exiting!")
@@ -133,8 +135,8 @@ class LEDControl(QWidget):
         else:
             self.value_label.setText(f"Speed: {value} %")
             period = 1000 + 1000 * value/100
-            arduino.write(f"servo period {int(period)}\n".encode())
-            print(f"servo period {int(period)}")
+            arduino.write(f"servo pulse {int(period)}\n".encode())
+            print(f"servo pulse {int(period)}")
 
     def toggle_function(self, checked):
         if checked:
