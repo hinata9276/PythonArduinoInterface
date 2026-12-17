@@ -55,6 +55,7 @@ try:
         
 except Exception as e:
     print(f"Failed to open serial port: {e}")
+    print("Exiting!")
     exit(1)
 
 # ===== Flask setup =====
