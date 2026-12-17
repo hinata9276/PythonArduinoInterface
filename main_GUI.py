@@ -56,6 +56,7 @@ try:
         print("Connected to Arduino:", port)
 except Exception as e:
     print(f"Failed to open serial port: {e}")
+    print("Exiting!")
     exit(1)
 
 # ==========================================
