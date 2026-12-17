@@ -11,7 +11,7 @@ There are several modes to execute the Python interfaces:
 - Python GUI: A Python QT could control the connected Arduino via graphical interface (e.g. slider, button, knob).
   - Run main_GUI.py to access the GUI
 
-## AI demo:
+## AI-assisted interface demo:
 - Hand Gesture UI: A hand gesture recognition is implemented on Python to read finger counts via camera and control the Arduino accordingly.
   - Run main.py to access the AI-assisted UI  
 
