@@ -269,7 +269,7 @@ int command_servo(){
   }
   else if(!error){
     if(!skipCheck){
-      if(servo_timing_buf >= 1000 && !servo_run){ //if disarmed and value is received
+      if(servo_timing_buf > 1000 && !servo_run){ //if disarmed and value is received
         error = 7;
       }
       else{
